@@ -508,8 +508,7 @@ function findTaskById(taskId) {
   // Check daily AM/PM/Day
   let task = SCHEDULE_CONFIG.daily_am.find(t => t.id === taskId) ||
     SCHEDULE_CONFIG.daily_pm.find(t => t.id === taskId) ||
-    SCHEDULE_CONFIG.daily_day.find(t => t.id === taskId) ||
-    SCHEDULE_CONFIG.daily_meals.find(t => t.id === taskId);
+    SCHEDULE_CONFIG.daily_day.find(t => t.id === taskId);
 
   if (task) return task;
 

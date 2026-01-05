@@ -100,6 +100,15 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+@media (max-width: 480px) {
+    .icon-btn {
+        min-width: 48px;
+        min-height: 48px;
+    }
 }
 
 .icon-btn:hover {
@@ -161,6 +170,15 @@ body {
     padding-bottom: 15px;
     scrollbar-width: none;
     /* Firefox */
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
+@media (max-width: 480px) {
+    .weekly-planner {
+        margin-bottom: 30px;
+        padding-bottom: 10px;
+    }
 }
 
 .weekly-planner::-webkit-scrollbar {
@@ -172,11 +190,15 @@ body {
     display: flex;
     gap: 8px;
     justify-content: space-between;
+    scroll-snap-type: x mandatory;
+    padding: 0 4px;
 }
 
 @media (max-width: 480px) {
     .planner-grid {
         gap: 6px;
+        justify-content: flex-start;
+        padding: 0 2px;
     }
 }
 
@@ -232,12 +254,15 @@ body {
     gap: 4px;
     cursor: pointer;
     transition: all 0.2s ease;
+    scroll-snap-align: center;
 }
 
 @media (max-width: 480px) {
     .planner-day {
         padding: 8px 2px;
         border-radius: 10px;
+        min-width: 65px;
+        flex-shrink: 0;
     }
 }
 
@@ -253,10 +278,16 @@ body {
 }
 
 .day-label {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
     color: var(--text-dim);
+}
+
+@media (max-width: 480px) {
+    .day-label {
+        font-size: 0.7rem;
+    }
 }
 
 .planner-day.today .day-label {
@@ -264,9 +295,15 @@ body {
 }
 
 .day-number {
-    font-size: 1.1rem;
+    font-size: 1.3rem;
     font-weight: 800;
     color: var(--text);
+}
+
+@media (max-width: 480px) {
+    .day-number {
+        font-size: 1.2rem;
+    }
 }
 
 .day-events {
@@ -457,6 +494,13 @@ body {
     justify-content: center;
 }
 
+@media (max-width: 480px) {
+    .checkbox {
+        width: 28px;
+        height: 28px;
+    }
+}
+
 .task-card.done .checkbox {
     background: var(--success);
     border-color: #000;
@@ -630,7 +674,16 @@ body {
 
 
 
-/* Hydration Counter */
+/* Grade Tracker Modal - Hidden */
+.modal {
+    display: none !important;
+}
+
+#grade-modal {
+    display: none !important;
+}
+
+/* Modal System */
 .hydration-card {
     border-color: #3498db66 !important;
 }
