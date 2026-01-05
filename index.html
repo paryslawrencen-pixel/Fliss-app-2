@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Daily Guide | Self-Improvement</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="date-hero">
+                    <h2 id="today-date">...</h2>
+                    <p>Your Daily Transformation Plan</p>
+                </div>
+                <div class="stats-hero">
+                    <div class="stat-bubble">
+                        <span id="streak-count">0</span>
+                        <label>Streak</label>
+                    </div>
+                    <div class="backup-controls">
+                        <button class="icon-btn" onclick="showStats()" title="View Progress Charts">📈</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-meta">
+                    <span id="progress-text">0% Complete</span>
+                </div>
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Exam Countdown Widget -->
+        <div id="exam-countdown" class="exam-countdown-container">
+            <!-- Injected via JS -->
+        </div>
+
+        <!-- Weekly Planner Lookahead -->
+        <section class="weekly-planner">
+            <div class="planner-header">
+                <button class="nav-btn" onclick="navigateWeek(-1)">← Prev Week</button>
+                <button id="jump-today" class="today-btn" onclick="jumpToToday()">Back to Today</button>
+                <button class="nav-btn" onclick="navigateWeek(1)">Next Week →</button>
+            </div>
+            <div id="weekly-planner-container" class="planner-grid">
+                <!-- Days injected here -->
+            </div>
+        </section>
+
+        <main class="timeline-view">
+            <div id="timeline-container">
+                <!-- Dynamic Timeline Injected Here -->
+                <div class="loading">Building your schedule...</div>
+            </div>
+        </main>
+
+
+    </div>
+    <div id="stats-modal" class="modal-overlay">
+        <div class="modal-card stats-modal">
+            <div class="modal-header">
+                <h3>Progress Analytics</h3>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div id="stats-content" class="stats-container">
+                <!-- Charts populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Pomodoro Overlay -->
+    <div id="pomodoro-overlay" class="timer-overlay">
+        <div class="timer-card">
+            <div class="timer-digital" id="timer-display">25:00</div>
+            <div class="timer-label" id="timer-status">Focus Mode</div>
+            <div class="timer-controls">
+                <button id="timer-toggle-btn" class="save-overload-btn" onclick="toggleTimer()">Start</button>
+                <button class="add-ex-btn" onclick="resetTimer()">Reset</button>
+                <button class="nav-btn" onclick="closeTimer()">Exit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grade Tracker Modal -->
+    <div id="grade-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <h2>Grade Tracker</h2>
+
+            <div class="grade-input-section">
+                <select id="grade-subject" class="modal-select">
+                    <option value="Criminology">Criminology</option>
+                    <option value="Law">Law</option>
+                    <option value="Politics">Politics</option>
+                </select>
+                <input type="text" id="grade-assignment" placeholder="Assignment Name" class="modal-input">
+                <input type="text" id="grade-score" placeholder="Grade (e.g. A, B, 75%)" class="modal-input">
+                <button class="modal-action-btn" onclick="addGrade()">Log Grade</button>
+            </div>
+
+            <div id="grade-display-area">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
